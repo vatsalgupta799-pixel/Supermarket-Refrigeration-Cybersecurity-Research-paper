@@ -1,189 +1,118 @@
-# Project 1: Cybersecurity of Internet-Connected Supermarket Refrigeration Systems
+# An Explainable and Risk-Adaptive Cyber-Physical Security Framework for Internet-Connected Supermarket Refrigeration Systems
 
-## Research Title
+[![Research prototype](https://img.shields.io/badge/status-research%20prototype-blue)]()
+[![Scope](https://img.shields.io/badge/testbed-software%20Digital%20Twin-orange)]()
 
-**A Risk-Based Cybersecurity Framework for Internet-Connected Supermarket Refrigeration Systems: Design, Implementation, and Experimental Evaluation**
+A reproducible, software-based Digital Twin study evaluating preventive network controls, hybrid network/process anomaly detection, explainable risk assessment, and simulated containment for connected supermarket refrigeration environments.
 
----
+> **Scope and safety notice:** This repository contains an academic research prototype and an isolated software simulation. It is not production-ready industrial control software. Do not deploy it to live refrigeration equipment, operational technology networks, or supermarket infrastructure.
 
-## 1. Abstract and Research Overview
+## Research contribution
 
-The increasing adoption of Internet of Things (IoT) technologies and remote-management capabilities in commercial refrigeration infrastructure has introduced new cybersecurity challenges for supermarket environments. Modern refrigeration systems rely on network-connected controllers, temperature sensors, monitoring platforms, and remote-access interfaces to maintain equipment functionality and preserve temperature-sensitive products.
+The framework follows a closed-loop **Detect → Explain → Prioritize → Adapt → Recover** approach. It models three temperature-controlled zones—Chilled Dairy, Frozen Meat, and Fresh Produce—and evaluates security controls under controlled normal, attack, and fault scenarios.
 
-Although connectivity improves operational visibility and management efficiency, it also expands the potential attack surface. Security weaknesses may expose refrigeration control infrastructure to unauthorized access, manipulation of operational parameters, malicious command execution, and disruption of critical refrigeration processes.
-
-This research proposes the design and experimental evaluation of a risk-based cybersecurity framework for internet-connected supermarket refrigeration systems. The proposed framework will investigate three complementary security mechanisms: network segmentation, restricted remote access, and process-aware anomaly detection. A controlled, software-based experimental environment will be developed to evaluate their effectiveness under simulated normal and adversarial operating conditions.
-
-The evaluation will consider security effectiveness alongside operational performance, including detection accuracy, false-positive rates, detection latency, and computational overhead. The study aims to provide a reproducible experimental assessment of cybersecurity controls relevant to connected refrigeration environments.
-
-## 2. Research Problem and Motivation
-
-Supermarket refrigeration systems increasingly operate within interconnected digital environments involving operational technology (OT), IoT devices, industrial controllers, and remote-management infrastructure.
-
-The integration of these technologies creates potential pathways for cyber threats that may affect both information security and physical operations. Unauthorized modifications to temperature setpoints, malicious control commands, and unexpected network communications could compromise system integrity and operational availability.
-
-Traditional network security mechanisms provide important protective capabilities; however, their effectiveness and operational trade-offs must be examined in the context of refrigeration-specific control activities.
-
-**Central Research Problem:**
-
-How can a risk-based cybersecurity framework combining network-level protection and process-aware anomaly detection reduce unauthorized access and suspicious control activities in internet-connected supermarket refrigeration systems while maintaining acceptable operational performance?
-
-## 3. Research Aim and Objectives
-
-### 3.1 Research Aim
-
-To design and experimentally evaluate a risk-based cybersecurity framework that strengthens the protection of internet-connected supermarket refrigeration control systems through network security and process-aware anomaly detection.
-
-### 3.2 Research Objectives
-
-1. **Threat Identification:** Examine cybersecurity threats, vulnerabilities, and attack surfaces associated with connected refrigeration control environments.
-2. **Security Architecture:** Develop a security framework incorporating network segmentation, restricted remote access, and anomaly monitoring.
-3. **Access-Control Evaluation:** Assess the effectiveness of network-level security controls in preventing unauthorized communication and control activities.
-4. **Anomaly Detection:** Investigate the detection of suspicious behaviour through the analysis of network traffic and simulated refrigeration process data.
-5. **Performance Assessment:** Quantitatively evaluate detection effectiveness, false alarms, response latency, and computational overhead.
-6. **Comparative Analysis:** Compare baseline and security-enhanced configurations to identify the effectiveness and limitations of the proposed mechanisms.
-
-## 4. Research Questions
-
-The study will investigate the following research questions:
-
-- **RQ1:** What are the principal cybersecurity threats and vulnerabilities associated with internet-connected supermarket refrigeration control systems?
-- **RQ2:** To what extent can network segmentation and access-control mechanisms mitigate unauthorized communication and control activities?
-- **RQ3:** Can the combined analysis of network traffic and refrigeration process variables improve the identification of suspicious operational behaviour?
-- **RQ4:** What security-performance trade-offs emerge when network-level protection and process-aware anomaly detection are implemented together?
-
-## 5. Proposed Research Methodology
-
-### 5.1 Research Approach
-
-The study will adopt a quantitative, experimental research approach using a controlled software-based testbed. The testbed will simulate essential refrigeration control operations and generate representative network and process-level events.
-
-This approach will allow repeatable experimentation without requiring access to commercial refrigeration equipment or live supermarket infrastructure.
-
-### 5.2 Experimental Environment
-
-A simulated refrigeration controller will be developed to represent selected operational characteristics of a commercial refrigeration system.
-
-The simulation will generate:
-
-- Temperature measurements and operating thresholds.
-- Configurable temperature setpoints.
-- Refrigeration equipment states.
-- Control commands and system events.
-- Simulated network communication.
-- Normal and abnormal operational scenarios.
-
-The generated data will provide the basis for evaluating security controls and anomaly-detection mechanisms.
-
-### 5.3 Security Configurations
-
-The proposed framework will be evaluated using three experimental configurations:
+The study compares four configurations:
 
 | Configuration | Description |
 |---|---|
-| Baseline | Simulated refrigeration environment without the additional security mechanisms under evaluation. |
-| Configuration A | Network segmentation and restricted remote-access controls. |
-| Configuration B | Configuration A enhanced with process-aware and network-based anomaly detection. |
+| **C0 — Baseline** | Unprotected baseline environment |
+| **C1 — Preventive controls** | Network segmentation, MQTT authentication/ACLs, and restricted gateway access |
+| **C2 — Hybrid detection** | C1 plus network- and process-aware anomaly detection |
+| **C3 — Risk-adaptive response** | C2 plus on-demand explainability, transparent risk scoring, and simulated safe-mode containment |
 
-A consistent set of normal and simulated adversarial scenarios will be applied across the configurations to support comparative analysis.
+### Main experimental findings
 
-### 5.4 Simulated Security Scenarios
+The final five-seed held-out evaluation uses seeds `202, 303, 404, 505, 606`, 15 scenarios, 55 evaluated attack outcomes, and 45,000 simulation ticks per configuration. Training uses normal-operation seed `42`; threshold calibration uses seed `101`.
 
-The experimental evaluation will consider scenarios such as:
+| Measure | C0 | C1 | C2 | C3 |
+|---|---:|---:|---:|---:|
+| Aggregate attack success rate | 0.8182 | 0.4545 | 0.4545 | 0.1818 |
+| Safety violation duration (s) | 1576.0 | 744.2 | 744.2 | 249.4 |
+| Maximum temperature deviation (°C) | 7.927 | 4.546 | 4.546 | 2.963 |
+| Recovery time (s) | 226.60 | 123.32 | 123.32 | 49.32 |
+| Equipment availability | 1.0000 | 1.0000 | 1.0000 | 0.9997 |
 
-- Unauthorized attempts to connect to refrigeration control services.
-- Unauthorized modification of temperature setpoints.
-- Unexpected or suspicious control commands.
-- Abnormal temperature measurements and operating states.
-- Unexpected network communication patterns.
+C2 achieved 1.0000 event detection across the 55 evaluated attack windows, with tick-level F1 of 0.6378 and tick-level false-positive rate of 0.0649. C3's tick-level F1 is 0.3310; event-level detection and tick-level classification are different measures, and early containment truncates positive attack-window predictions.
 
-All experiments will be conducted exclusively within the isolated research testbed.
+C3's aggregate ASR of 0.1818 represents **pre-containment physical breaches** in A6 and A8. It must not be interpreted as a measured post-containment evasion rate. The evaluation code does not calculate a separate post-containment evasion metric. One post-defrost recovery false containment occurred in a non-attack fault scenario (seed 505, tick 253). C3 also has substantially higher runtime than C2 (7.5986 ms/tick versus 0.4385 ms/tick).
 
-## 6. Performance Evaluation and Research Metrics
+These are simulation results, not field measurements. Statistical comparisons use five independent seeds and are reported as exploratory evidence, not broad population-level proof.
 
-The effectiveness of the proposed framework will be evaluated using the following metrics:
+## Repository structure
 
-| Metric | Purpose |
-|---|---|
-| Attack Success Rate | Measures the proportion of simulated attacks that successfully achieve their intended objective. |
-| Detection Rate (Recall) | Measures the proportion of actual simulated malicious events correctly detected. |
-| Precision | Measures the proportion of detected events that are genuinely malicious within the labelled test dataset. |
-| False-Positive Rate | Measures the proportion of normal events incorrectly classified as malicious. |
-| Detection Latency | Measures the time required to identify a simulated malicious event. |
-| CPU Utilisation | Evaluates the computational processing overhead introduced by the security mechanisms. |
-| Memory Consumption | Measures additional memory requirements during experimental execution. |
+```text
+.
+├── Literature-Review/          # Literature analysis and research framing
+├── advanced_research/          # Research gaps, contribution, design and methodology
+├── configs/                    # Simulation scenarios and configuration
+├── docker/                     # Isolated Mosquitto MQTT testbed configuration
+├── paper/
+│   ├── 01_IEEE_Manuscript.md    # Earlier manuscript working copy
+│   ├── final_submission/        # Final manuscript source and submission records
+│   └── figures/                 # Manuscript figures
+├── results/
+│   ├── phase3/                  # Attack simulation outputs
+│   ├── phase4/                  # Detection evaluation outputs
+│   ├── phase5/                  # Dashboard/reporting outputs
+│   ├── phase8/                  # Original Phase 8 outputs
+│   ├── phase8_remediation/      # Remediation evaluation outputs
+│   └── phase8_final/            # Final five-seed results and plots
+├── src/
+│   ├── attacks/                 # Controlled attack injection
+│   ├── comms/                   # MQTT schemas and message bus
+│   ├── dashboard/               # Streamlit monitoring dashboard
+│   ├── detection/               # Network/process detectors, fusion and XAI
+│   ├── experiments/             # Scenario runners and evaluations
+│   ├── security/                # Authentication, gateway, risk and response
+│   └── simulator/               # Refrigeration Digital Twin
+├── tests/                       # Automated tests
+├── requirements.txt
+└── USAGE.md                     # Setup and reproduction instructions
+```
 
-The results will be analysed comparatively across the three configurations. Any performance claims will be based on measured experimental data.
+## Quick start
 
-## 7. Proposed Technology Stack
+Requirements: Python 3.11 or later. For the MQTT integration testbed, Docker Engine/Desktop with Docker Compose is also required.
 
-The following technologies are under consideration for developing the experimental environment:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pytest -v
+```
 
-| Technology | Intended Application |
-|---|---|
-| Python | Simulation development, security logic, and experimental automation. |
-| MQTT / Mosquitto | Simulated IoT communication and message exchange. |
-| Wireshark | Network traffic inspection and protocol analysis. |
-| Pandas | Experimental dataset processing and statistical analysis. |
-| Matplotlib | Visualisation of experimental results. |
-| Docker / Linux Network Namespaces | Isolation and network-level experimental configurations, subject to feasibility. |
+See [USAGE.md](USAGE.md) for simulator, Phase 8 evaluation, dashboard, and MQTT testbed instructions.
 
-The final technology stack will be selected based on implementation feasibility, experimental requirements, and reproducibility.
+## Key research documents
 
-## 8. Expected Research Contributions
+- [Final IEEE-style manuscript source](paper/final_submission/FINAL_IEEE_MANUSCRIPT.md)
+- [Final technical consistency report](paper/final_submission/FINAL_TECHNICAL_CONSISTENCY_REPORT.md)
+- [Submission checklist](paper/final_submission/FINAL_SUBMISSION_CHECKLIST.md)
+- [Figure and table register](paper/final_submission/FINAL_FIGURE_TABLE_REGISTER.md)
+- [Reference list and verification report](paper/final_submission/FINAL_REFERENCE_LIST.md)
+- [Phase 8 final experimental report](PHASE8_FINAL_EXPERIMENTAL_REPORT.md)
+- [Phase 8 final approval audit](results/phase8_final/FINAL_APPROVAL_AUDIT.md)
+- [Limitations and unresolved issues](paper/06_Limitations_and_Unresolved_Issues.md)
 
-The research will investigate the following potential contributions:
+## Reproducibility
 
-1. A structured threat assessment of internet-connected supermarket refrigeration control environments.
-2. A reproducible software-based experimental testbed representing selected refrigeration operations and security scenarios.
-3. A comparative evaluation of network segmentation, restricted remote access, and process-aware anomaly detection.
-4. An empirical assessment of security effectiveness and computational overhead.
-5. Identification of implementation limitations and opportunities for future research.
+The final evaluation is defined by `configs/scenarios_v2.yaml` and implemented in `src/experiments/evaluate_phase8.py`. The committed `results/phase8_final/` directory contains the reported final outputs, summary tables, response logs, statistical results, and plots. Follow the commands in [USAGE.md](USAGE.md) to regenerate results; regeneration may take several minutes and will overwrite files in the selected output directory.
 
-These contributions will be refined following the literature review and validation of the research gap.
+## Limitations
 
-## 9. Research Scope and Limitations
+- The Digital Twin is a simplified software model; it does not validate real refrigeration plant dynamics or physical equipment.
+- Attack and fault behaviours are simulated and do not represent an exhaustive threat model.
+- Only five independent held-out seeds are used; statistical tests are exploratory.
+- A6 and A8 exhibit physical safety breaches before C3 containment.
+- A post-defrost recovery false containment remains in one non-attack fault run.
+- C3 has approximately 17.3× the per-tick CPU cost of C2 in the reported evaluation.
+- SHAP TreeExplainer was used in the five-seed evaluation for the Isolation Forest path; permutation perturbation is unit-tested but was not used in that held-out evaluation.
 
-The research is limited to a controlled, software-based simulation of selected refrigeration control and communication behaviours.
+## Citation and use
 
-The study will not involve physical refrigeration hardware, live supermarket infrastructure, or testing against production industrial control systems.
+If you use this repository in academic work, cite the manuscript source and identify the exact repository release or commit you used. A DOI or peer-reviewed publication should only be added after the corresponding archive or venue record exists.
 
-Consequently, the findings will represent the behaviour of the implemented experimental model rather than a direct validation of security effectiveness across all commercial refrigeration installations.
+## Research integrity
 
-The limitations of synthetic data, simulated attack scenarios, and the absence of physical process dynamics will be explicitly considered when interpreting the results.
-
-## 10. Research Integrity and Reproducibility
-
-The research will follow the following principles:
-
-- All experiments will be conducted in an isolated and controlled environment.
-- No production systems or third-party infrastructure will be targeted.
-- Experimental results will be generated through actual test execution and will not be fabricated.
-- Academic publications, technical standards, and security advisories will be cited appropriately.
-- Research gaps and novelty claims will be established through critical literature analysis.
-- Experimental procedures, configurations, and relevant code will be documented to support reproducibility.
-- Methodological limitations and potential sources of bias will be reported transparently.
-
-## 11. Project Status and Research Milestones
-
-**Current Status:** Research planning and problem formulation.
-
-**Immediate Milestone:** Conduct a structured literature review of refrigeration-system cybersecurity, industrial control system security, network segmentation, and process-aware anomaly detection.
-
-**Subsequent Milestones:**
-
-1. Identify and validate the research gap.
-2. Finalise research questions and experimental hypotheses.
-3. Design the software-based experimental testbed.
-4. Implement the proposed security configurations.
-5. Execute controlled experiments and collect results.
-6. Analyse findings and evaluate research hypotheses.
-7. Prepare the research manuscript and supporting documentation.
-
----
-
-**Research Area:** Cybersecurity | Industrial Control Systems (ICS) | Operational Technology (OT) | Internet of Things (IoT) Security
-
-**Research Type:** Experimental and Quantitative
-
-**Experimental Environment:** Isolated Software-Based Simulation
+Results are reported with their denominators, simulation scope, and limitations. Do not describe this work as a physical deployment, production security validation, or peer-reviewed publication unless independent evidence supports that claim.
