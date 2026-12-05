@@ -1,0 +1,157 @@
+{
+  "protocol": {
+    "train_seed": 42,
+    "val_seed": 101,
+    "heldout_seeds": [
+      202,
+      303,
+      404,
+      505,
+      606
+    ]
+  },
+  "persistence_calibration": [
+    {
+      "persistence_k": 2,
+      "edge_dwell_threshold": 10,
+      "val_spurious_containments": 0,
+      "val_a8_contained": false,
+      "val_a8_violation_s": 65
+    },
+    {
+      "persistence_k": 2,
+      "edge_dwell_threshold": 15,
+      "val_spurious_containments": 0,
+      "val_a8_contained": false,
+      "val_a8_violation_s": 65
+    },
+    {
+      "persistence_k": 2,
+      "edge_dwell_threshold": 20,
+      "val_spurious_containments": 0,
+      "val_a8_contained": false,
+      "val_a8_violation_s": 65
+    },
+    {
+      "persistence_k": 3,
+      "edge_dwell_threshold": 10,
+      "val_spurious_containments": 0,
+      "val_a8_contained": false,
+      "val_a8_violation_s": 65
+    },
+    {
+      "persistence_k": 3,
+      "edge_dwell_threshold": 15,
+      "val_spurious_containments": 0,
+      "val_a8_contained": false,
+      "val_a8_violation_s": 65
+    },
+    {
+      "persistence_k": 3,
+      "edge_dwell_threshold": 20,
+      "val_spurious_containments": 0,
+      "val_a8_contained": false,
+      "val_a8_violation_s": 65
+    }
+  ],
+  "frozen_persistence_k": 3,
+  "frozen_edge_dwell_threshold": 20,
+  "total_evaluated_ticks_per_config": 45000,
+  "runtime_summary": [
+    {
+      "workload": "Config_C0",
+      "total_cpu_s": 3.8124,
+      "mean_seed_cpu_s": 0.7625,
+      "total_evaluated_ticks": 45000,
+      "per_tick_cpu_ms": 0.0847,
+      "mean_peak_rss_mb": 244.24
+    },
+    {
+      "workload": "Config_C1",
+      "total_cpu_s": 3.9062,
+      "mean_seed_cpu_s": 0.7812,
+      "total_evaluated_ticks": 45000,
+      "per_tick_cpu_ms": 0.0868,
+      "mean_peak_rss_mb": 253.78
+    },
+    {
+      "workload": "Config_C2",
+      "total_cpu_s": 20.0625,
+      "mean_seed_cpu_s": 4.0125,
+      "total_evaluated_ticks": 45000,
+      "per_tick_cpu_ms": 0.4458,
+      "mean_peak_rss_mb": 276.57
+    },
+    {
+      "workload": "Config_C3",
+      "total_cpu_s": 357.875,
+      "mean_seed_cpu_s": 71.575,
+      "total_evaluated_ticks": 45000,
+      "per_tick_cpu_ms": 7.9528,
+      "mean_peak_rss_mb": 319.4
+    }
+  ],
+  "benchmark_runtimes": [
+    {
+      "workload": "Benchmark_IsolationForest",
+      "total_cpu_s": 16.7344,
+      "wall_time_s": 17.0661,
+      "runs": 75
+    },
+    {
+      "workload": "Benchmark_OneClassSVM",
+      "total_cpu_s": 15.7656,
+      "wall_time_s": 15.959,
+      "runs": 75
+    },
+    {
+      "workload": "Benchmark_LocalOutlierFactor",
+      "total_cpu_s": 16.2656,
+      "wall_time_s": 16.4722,
+      "runs": 75
+    },
+    {
+      "workload": "Benchmark_PhysicsOnly",
+      "total_cpu_s": 5.2188,
+      "wall_time_s": 5.2498,
+      "runs": 75
+    },
+    {
+      "workload": "Ablation_Net_Proc_Hybrid",
+      "total_cpu_s": 16.5781,
+      "wall_time_s": 16.7961,
+      "runs": 75
+    }
+  ],
+  "xai_total_latency_s": 1.246,
+  "mean_by_config": [
+    {
+      "config_name": "C0",
+      "attack_success_rate": 0.8182,
+      "safety_violation_duration_s": 1576.0,
+      "max_temp_deviation_c": 7.92744,
+      "cpu_time_s": 0.76248
+    },
+    {
+      "config_name": "C1",
+      "attack_success_rate": 0.4545,
+      "safety_violation_duration_s": 744.2,
+      "max_temp_deviation_c": 4.54598,
+      "cpu_time_s": 0.78124
+    },
+    {
+      "config_name": "C2",
+      "attack_success_rate": 0.4545,
+      "safety_violation_duration_s": 744.2,
+      "max_temp_deviation_c": 4.54598,
+      "cpu_time_s": 4.0125
+    },
+    {
+      "config_name": "C3",
+      "attack_success_rate": 0.1818,
+      "safety_violation_duration_s": 255.4,
+      "max_temp_deviation_c": 2.96282,
+      "cpu_time_s": 71.575
+    }
+  ]
+}

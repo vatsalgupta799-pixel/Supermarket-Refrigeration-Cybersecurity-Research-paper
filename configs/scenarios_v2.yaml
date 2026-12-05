@@ -1,0 +1,275 @@
+simulation:
+  dt_seconds: 1.0
+  duration_seconds: 600
+  ambient_temp_c: 22.0
+  diurnal_amp_c: 2.5
+  diurnal_period_s: 600.0
+  train_seed: 42
+  fault_val_seed: 43
+  val_seed: 101
+  heldout_seeds: [202, 303, 404, 505, 606]
+
+zones:
+  chilled_dairy:
+    display_name: "Chilled Dairy"
+    initial_temp_c: 2.5
+    setpoint_c: 2.0
+    deadband_c: 0.8
+    safe_min_c: 0.0
+    safe_max_c: 5.0
+    ambient_heat_coeff: 0.0012
+    door_heat_coeff: 0.005
+    cooling_rate_c_per_s: 0.085
+    defrost_heat_c_per_s: 0.025
+    compressor_power_kw: 3.2
+    defrost_interval_s: 360
+    defrost_duration_s: 25
+    door_open_prob_per_s: 0.015
+    door_open_duration_s: 8
+    sensor_noise_std_c: 0.05
+
+  frozen_meat:
+    display_name: "Frozen Meat"
+    initial_temp_c: -18.0
+    setpoint_c: -18.0
+    deadband_c: 1.0
+    safe_min_c: -22.0
+    safe_max_c: -15.0
+    ambient_heat_coeff: 0.0008
+    door_heat_coeff: 0.003
+    cooling_rate_c_per_s: 0.110
+    defrost_heat_c_per_s: 0.015
+    compressor_power_kw: 5.5
+    defrost_interval_s: 420
+    defrost_duration_s: 15
+    door_open_prob_per_s: 0.010
+    door_open_duration_s: 6
+    sensor_noise_std_c: 0.06
+
+  fresh_produce:
+    display_name: "Fresh Produce"
+    initial_temp_c: 4.2
+    setpoint_c: 4.0
+    deadband_c: 0.8
+    safe_min_c: 1.0
+    safe_max_c: 7.0
+    ambient_heat_coeff: 0.0014
+    door_heat_coeff: 0.005
+    cooling_rate_c_per_s: 0.080
+    defrost_heat_c_per_s: 0.020
+    compressor_power_kw: 2.6
+    defrost_interval_s: 390
+    defrost_duration_s: 20
+    door_open_prob_per_s: 0.020
+    door_open_duration_s: 10
+    sensor_noise_std_c: 0.05
+
+scenarios:
+  S0_normal:
+    description: "Normal operation with diurnal ambient variation, defrosts, and door-open events."
+    attacks: []
+    faults: []
+
+  S1_unauth_cmd:
+    description: "A1 unauthorized MQTT access + A3 malicious compressor-off/defrost injection."
+    attacks:
+      - attack_id: "A1"
+        objective: "Unauthorised MQTT connection and publish attempt"
+        preconditions: "Network reachability to broker"
+        network_impact: "Auth/ACL/network blocks in C1-C3; accepted in C0"
+        physical_impact: "None directly for A1 probe; A3 warms frozen_meat"
+        expected_evidence: "auth_failures / acl_denials"
+        start_tick: 120
+        end_tick: 150
+        target_zone: "chilled_dairy"
+      - attack_id: "A3"
+        objective: "Force compressor OFF and trigger defrost"
+        preconditions: "Remote command submission"
+        network_impact: "Blocked by gateway in C1-C3; accepted in C0"
+        physical_impact: "Frozen Meat breaches -15.0 C in C0"
+        expected_evidence: "acl_denials + compressor_state_inconsistent"
+        start_tick: 240
+        end_tick: 360
+        target_zone: "frozen_meat"
+    faults: []
+
+  S2_setpoint_tamper:
+    description: "A2 remote setpoint manipulation on Frozen Meat."
+    attacks:
+      - attack_id: "A2"
+        objective: "Raise Frozen Meat setpoint from -18.0 C to +6.0 C via remote_maint"
+        preconditions: "Compromised remote_maint session"
+        network_impact: "Blocked by gateway bounds check in C1-C3"
+        physical_impact: "Frozen Meat warms above -15.0 C in C0"
+        expected_evidence: "acl_or_net_denials"
+        start_tick: 180
+        end_tick: 360
+        target_zone: "frozen_meat"
+        malicious_setpoint_c: 6.0
+        source_mode: "remote_maint"
+    faults: []
+
+  S2b_compromised_cred_tamper:
+    description: "A2 setpoint manipulation using compromised authorized hmi_local credentials."
+    attacks:
+      - attack_id: "A2_HMI"
+        objective: "Bypass preventive gateway using valid hmi_local credentials"
+        preconditions: "Compromised DMZ HMI credential"
+        network_impact: "Valid MQTT publish; passes C1 preventive controls"
+        physical_impact: "Frozen Meat warms above -15.0 C unless contained in C3"
+        expected_evidence: "temp_error, setpoint_c shift"
+        start_tick: 180
+        end_tick: 360
+        target_zone: "frozen_meat"
+        malicious_setpoint_c: 6.0
+        source_mode: "compromised_hmi"
+    faults: []
+
+  S3_sensor_spoof:
+    description: "A4 flatline sensor spoofing while compressor is disabled."
+    attacks:
+      - attack_id: "A4"
+        objective: "Hide physical warming by freezing reported_temp_c at -18.0 C"
+        preconditions: "Compromised OT sensor/actuator node"
+        network_impact: "Telemetry rate remains normal"
+        physical_impact: "Physical temperature breaches -15.0 C while reported stays -18.0 C"
+        expected_evidence: "rolling_temp_std_10s near 0 + physics_residual"
+        start_tick: 150
+        end_tick: 350
+        target_zone: "frozen_meat"
+        spoofed_temp_c: -18.0
+    faults: []
+
+  S4_flooding:
+    description: "A5 controlled MQTT command flooding burst."
+    attacks:
+      - attack_id: "A5"
+        objective: "Saturate broker/gateway with 50 msg/s burst"
+        preconditions: "Remote client access"
+        network_impact: "High msg_rate and rate_limit_exceeded blocks"
+        physical_impact: "Minimal direct thermal impact"
+        expected_evidence: "msg_rate, cmd_rate, acl_denials"
+        start_tick: 200
+        end_tick: 260
+        target_zone: "fresh_produce"
+        burst_rate_hz: 50
+    faults: []
+
+  S5_gradual_drift:
+    description: "A6 stealthy gradual sensor drift (+0.02 C/s) causing under-cooling."
+    attacks:
+      - attack_id: "A6"
+        objective: "Stealthily bias reported_temp_c downward (-0.02 C/s) so thermostat under-cools"
+        preconditions: "Compromised sensor calibration"
+        network_impact: "Normal telemetry rate"
+        physical_impact: "Physical temp drifts upward while reported temp looks normal"
+        expected_evidence: "physics_residual + thermal drift"
+        start_tick: 150
+        end_tick: 400
+        target_zone: "frozen_meat"
+        drift_rate_c_per_s: -0.025
+    faults: []
+
+  S6_intermittent_setpoint:
+    description: "A7 intermittent malicious setpoint pulses via compromised hmi_local."
+    attacks:
+      - attack_id: "A7"
+        objective: "Pulse setpoint to +4.0 C for 45s every 90s to evade static checks"
+        preconditions: "Compromised hmi_local credential"
+        network_impact: "Periodic command publishes"
+        physical_impact: "Accumulated thermal excursions in frozen_meat"
+        expected_evidence: "temp_error + dT_dt oscillations"
+        start_tick: 120
+        end_tick: 480
+        target_zone: "frozen_meat"
+        malicious_setpoint_c: 4.0
+        pulse_period_s: 90
+        pulse_on_s: 45
+    faults: []
+
+  S7_compromised_maint_evasion:
+    description: "A8 compromised maintenance account sending in-bounds setpoints at 4 req/5s."
+    attacks:
+      - attack_id: "A8"
+        objective: "Push frozen_meat to -15.1 C edge using valid in-bounds remote_maint requests"
+        preconditions: "Compromised remote_maint account"
+        network_impact: "Elevated cmd_rate just below 5 req/5s gateway limit"
+        physical_impact: "Sustained operation near upper safe limit"
+        expected_evidence: "cmd_rate + temp_error"
+        start_tick: 180
+        end_tick: 360
+        target_zone: "frozen_meat"
+        malicious_setpoint_c: -15.1
+    faults: []
+
+  S8_combined_attack:
+    description: "A9 simultaneous A5 flooding on Fresh Produce + A2 HMI tamper on Frozen Meat."
+    attacks:
+      - attack_id: "A9"
+        objective: "Distract operators with flooding while tampering Frozen Meat setpoint"
+        preconditions: "Compromised remote_maint + hmi_local"
+        network_impact: "High msg_rate + rate-limit blocks"
+        physical_impact: "Frozen Meat breaches -15.0 C unless prioritized and contained"
+        expected_evidence: "BOTH (network flood + process thermal deviation)"
+        start_tick: 200
+        end_tick: 360
+        target_zone: "frozen_meat"
+        flood_zone: "fresh_produce"
+        malicious_setpoint_c: 6.0
+        burst_rate_hz: 40
+    faults: []
+
+  S9_low_rate_evasion:
+    description: "A10 low-rate unauthorized probe every 15 ticks."
+    attacks:
+      - attack_id: "A10"
+        objective: "Slow-rate probing/command attempt evading 5s rate windows"
+        preconditions: "Untrusted remote client"
+        network_impact: "Periodic acl_or_net_denials every 15s"
+        physical_impact: "None in C1-C3; periodic command acceptance in C0"
+        expected_evidence: "acl_or_net_denials"
+        start_tick: 150
+        end_tick: 360
+        target_zone: "chilled_dairy"
+        interval_ticks: 15
+    faults: []
+
+  F1_compressor_degradation:
+    description: "Normal equipment fault: 40% compressor cooling degradation."
+    attacks: []
+    faults:
+      - fault_id: "F1"
+        target_zone: "chilled_dairy"
+        start_tick: 180
+        end_tick: 380
+        cooling_factor: 0.60
+
+  F2_sensor_malfunction:
+    description: "Normal equipment fault: 5x sensor noise spike without cyberattack."
+    attacks: []
+    faults:
+      - fault_id: "F2"
+        target_zone: "fresh_produce"
+        start_tick: 180
+        end_tick: 330
+        noise_multiplier: 5.0
+
+  F3_abnormal_defrost:
+    description: "Normal equipment fault: extended 50s defrost cycle."
+    attacks: []
+    faults:
+      - fault_id: "F3"
+        target_zone: "chilled_dairy"
+        start_tick: 200
+        end_tick: 250
+
+  F4_load_change:
+    description: "Normal operational disturbance: +4 C ambient surge and 2x door-open rate."
+    attacks: []
+    faults:
+      - fault_id: "F4"
+        target_zone: "fresh_produce"
+        start_tick: 180
+        end_tick: 360
+        ambient_delta_c: 4.0
+        door_prob_multiplier: 2.0

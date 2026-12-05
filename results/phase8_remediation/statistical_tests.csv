@@ -1,0 +1,4 @@
+hypothesis,comparison,metric,n_pairs,n_zero_difference,n_eff,mean_diff,wilcoxon_stat,p_value,cohens_d
+H1,C0_vs_C1,safety_violation_duration_s,75,60,15,55.4533,0.0,0.000655,0.4393
+H4,C2_vs_C3,safety_violation_duration_s,75,60,15,32.5867,0.0,0.000652,0.4804
+H4,C2_vs_C3,max_temp_deviation_c,75,60,15,0.7659,0.0,0.000652,0.4704

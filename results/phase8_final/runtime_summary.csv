@@ -1,0 +1,5 @@
+workload,total_cpu_s,mean_seed_cpu_s,total_evaluated_ticks,per_tick_cpu_ms,mean_peak_rss_mb
+Config_C0,3.7501,0.75,45000,0.0833,243.98
+Config_C1,3.8749,0.775,45000,0.0861,254.62
+Config_C2,19.7344,3.9469,45000,0.4385,276.39
+Config_C3,341.9376,68.3875,45000,7.5986,319.31

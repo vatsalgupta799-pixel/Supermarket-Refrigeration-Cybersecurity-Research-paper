@@ -1,0 +1,10 @@
+[project]
+name = "supermarket-refrigeration-cybersecurity"
+version = "0.1.0"
+description = "Simulation-Based Design and Experimental Evaluation of a Risk-Based Cybersecurity Framework for Internet-Connected Supermarket Refrigeration Systems"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"

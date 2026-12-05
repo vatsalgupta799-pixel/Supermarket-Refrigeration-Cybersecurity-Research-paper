@@ -1,0 +1,6 @@
+workload,total_cpu_s,wall_time_s,runs
+Benchmark_IsolationForest,16.7344,17.0661,75
+Benchmark_OneClassSVM,15.7656,15.959,75
+Benchmark_LocalOutlierFactor,16.2656,16.4722,75
+Benchmark_PhysicsOnly,5.2188,5.2498,75
+Ablation_Net_Proc_Hybrid,16.5781,16.7961,75

@@ -1,0 +1,4 @@
+config_name,eval_seed,tp,fp,tn,fn,precision,recall,f1_score,fpr,fnr,attack_success_rate,attacks_detected,total_attacks,mean_detection_latency_s,incident_count,wall_time_s,cpu_time_s,cpu_util_pct,peak_rss_mb
+Baseline,202,0,0,2824,776,0.0,0.0,0.0,0.0,1.0,0.8333,0,6,,0,0.3108,0.3125,100.56,198.14
+Config_A,202,0,0,2824,776,0.0,0.0,0.0,0.0,1.0,0.3333,0,6,,0,0.3524,0.3438,97.56,200.04
+Config_B,202,509,224,2600,267,0.6944,0.6559,0.6746,0.0793,0.3441,0.3333,6,6,0.0,50,2.1549,2.1094,97.89,203.4

@@ -1,0 +1,4 @@
+mode,events_detected,total_events,tp,fp,event_recall
+Hybrid,55,55,6079,1555,1.0
+NetworkOnly,35,55,2520,450,0.6364
+ProcessOnly,29,55,3743,1107,0.5273

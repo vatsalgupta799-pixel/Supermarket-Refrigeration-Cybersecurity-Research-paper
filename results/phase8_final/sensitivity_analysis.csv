@@ -1,0 +1,5 @@
+weight_profile,containment_triggered,first_containment_tick,violation_s
+"Default (0.30,0.30,0.20,0.20)",True,182,0
+Likelihood+0.10,True,182,0
+Impact+0.10,True,182,0
+Criticality+0.10,True,182,0

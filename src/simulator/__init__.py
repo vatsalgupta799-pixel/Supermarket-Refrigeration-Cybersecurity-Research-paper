@@ -1,0 +1,1 @@
+"""Refrigeration process simulator package."""

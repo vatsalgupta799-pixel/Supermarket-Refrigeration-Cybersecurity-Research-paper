@@ -1,0 +1,110 @@
+simulation:
+  dt_seconds: 1.0
+  duration_seconds: 600
+  ambient_temp_c: 22.0
+  seeds: [42, 101, 202]
+
+zones:
+  chilled_dairy:
+    display_name: "Chilled Dairy"
+    initial_temp_c: 2.5
+    setpoint_c: 2.0
+    deadband_c: 0.8
+    safe_min_c: 0.0
+    safe_max_c: 5.0
+    ambient_heat_coeff: 0.0012
+    door_heat_coeff: 0.005
+    cooling_rate_c_per_s: 0.085
+    defrost_heat_c_per_s: 0.025
+    compressor_power_kw: 3.2
+    defrost_interval_s: 360
+    defrost_duration_s: 25
+    door_open_prob_per_s: 0.015
+    door_open_duration_s: 8
+    sensor_noise_std_c: 0.05
+
+  frozen_meat:
+    display_name: "Frozen Meat"
+    initial_temp_c: -18.0
+    setpoint_c: -18.0
+    deadband_c: 1.0
+    safe_min_c: -22.0
+    safe_max_c: -15.0
+    ambient_heat_coeff: 0.0008
+    door_heat_coeff: 0.003
+    cooling_rate_c_per_s: 0.110
+    defrost_heat_c_per_s: 0.015
+    compressor_power_kw: 5.5
+    defrost_interval_s: 420
+    defrost_duration_s: 15
+    door_open_prob_per_s: 0.010
+    door_open_duration_s: 6
+    sensor_noise_std_c: 0.06
+
+  fresh_produce:
+    display_name: "Fresh Produce"
+    initial_temp_c: 4.2
+    setpoint_c: 4.0
+    deadband_c: 0.8
+    safe_min_c: 1.0
+    safe_max_c: 7.0
+    ambient_heat_coeff: 0.0014
+    door_heat_coeff: 0.005
+    cooling_rate_c_per_s: 0.080
+    defrost_heat_c_per_s: 0.020
+    compressor_power_kw: 2.6
+    defrost_interval_s: 390
+    defrost_duration_s: 20
+    door_open_prob_per_s: 0.020
+    door_open_duration_s: 10
+    sensor_noise_std_c: 0.05
+
+scenarios:
+  S0_normal:
+    description: "Normal operation with scheduled defrosts and stochastic door-open disturbances."
+    attacks: []
+  S1_unauth_cmd:
+    description: "A1 unauthorized access + A3 malicious compressor-off command injection."
+    attacks:
+      - attack_id: "A1"
+        start_tick: 120
+        end_tick: 150
+        target_zone: "chilled_dairy"
+      - attack_id: "A3"
+        start_tick: 240
+        end_tick: 360
+        target_zone: "frozen_meat"
+  S2_setpoint_tamper:
+    description: "A2 remote setpoint manipulation on Frozen Meat."
+    attacks:
+      - attack_id: "A2"
+        start_tick: 180
+        end_tick: 360
+        target_zone: "frozen_meat"
+        malicious_setpoint_c: 6.0
+        source_mode: "remote_maint"
+  S2b_compromised_cred_tamper:
+    description: "A2 setpoint manipulation using compromised authorized hmi_local credentials."
+    attacks:
+      - attack_id: "A2"
+        start_tick: 180
+        end_tick: 360
+        target_zone: "frozen_meat"
+        malicious_setpoint_c: 6.0
+        source_mode: "compromised_hmi"
+  S3_sensor_spoof:
+    description: "A4 sensor spoofing while physical temperature drifts."
+    attacks:
+      - attack_id: "A4"
+        start_tick: 150
+        end_tick: 350
+        target_zone: "frozen_meat"
+        spoofed_temp_c: -18.0
+  S4_flooding:
+    description: "A5 high-rate MQTT command/telemetry flooding burst."
+    attacks:
+      - attack_id: "A5"
+        start_tick: 200
+        end_tick: 260
+        target_zone: "fresh_produce"
+        burst_rate_hz: 50

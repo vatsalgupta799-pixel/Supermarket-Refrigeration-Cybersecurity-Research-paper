@@ -1,0 +1,54 @@
+{
+  "protocol": {
+    "train_seed": 42,
+    "val_seed": 101,
+    "heldout_seeds": [
+      202,
+      303,
+      404,
+      505,
+      606
+    ]
+  },
+  "persistence_calibration": [
+    {
+      "persistence_k": 2,
+      "val_spurious_containments": 1
+    },
+    {
+      "persistence_k": 3,
+      "val_spurious_containments": 1
+    }
+  ],
+  "frozen_persistence_k": 3,
+  "mean_by_config": [
+    {
+      "config_name": "C0",
+      "attack_success_rate": 0.7273,
+      "safety_violation_duration_s": 1524.8,
+      "max_temp_deviation_c": 7.946,
+      "cpu_time_s": 1.0
+    },
+    {
+      "config_name": "C1",
+      "attack_success_rate": 0.3636,
+      "safety_violation_duration_s": 547.2,
+      "max_temp_deviation_c": 4.42932,
+      "cpu_time_s": 1.03748
+    },
+    {
+      "config_name": "C2",
+      "attack_success_rate": 0.3636,
+      "safety_violation_duration_s": 547.2,
+      "max_temp_deviation_c": 4.42932,
+      "cpu_time_s": 19.065620000000003
+    },
+    {
+      "config_name": "C3",
+      "attack_success_rate": 0.0909,
+      "safety_violation_duration_s": 67.2,
+      "max_temp_deviation_c": 1.00284,
+      "cpu_time_s": 82.1125
+    }
+  ]
+}

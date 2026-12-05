@@ -1,0 +1,41 @@
+services:
+  mosquitto-baseline:
+    image: eclipse-mosquitto:2.0
+    profiles: ["baseline"]
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto_baseline.conf:/mosquitto/config/mosquitto.conf:ro
+    networks:
+      - flat_net
+
+  mosquitto-secure:
+    image: eclipse-mosquitto:2.0
+    profiles: ["segmented"]
+    # No host port mapping: reachable only from ot_field_net and dmz_net
+    volumes:
+      - ./mosquitto/mosquitto_secure.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/acl.conf:/mosquitto/config/acl.conf:ro
+      - ./mosquitto/passwd:/mosquitto/config/passwd:ro
+    networks:
+      - ot_field_net
+      - dmz_net
+
+  remote-client-placeholder:
+    image: python:3.13-slim
+    profiles: ["segmented"]
+    command: ["sleep", "infinity"]
+    networks:
+      - remote_it_net
+
+networks:
+  flat_net:
+    driver: bridge
+  ot_field_net:
+    driver: bridge
+    internal: true
+  dmz_net:
+    driver: bridge
+  remote_it_net:
+    driver: bridge
+    internal: true
