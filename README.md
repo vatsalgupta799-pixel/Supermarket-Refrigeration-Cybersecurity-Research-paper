@@ -116,3 +116,21 @@ If you use this repository in academic work, cite the manuscript source and iden
 ## Research integrity
 
 Results are reported with their denominators, simulation scope, and limitations. Do not describe this work as a physical deployment, production security validation, or peer-reviewed publication unless independent evidence supports that claim.
+
+## Research Publication
+
+This research has been published as a preprint on Zenodo.
+
+**Title:** An Explainable and Risk-Adaptive Cyber-Physical Security Framework for Internet-Connected Supermarket Refrigeration Systems
+
+| Field | Details |
+|---|---|
+| Author | Vatsal Gupta |
+| Year | 2026 |
+| Publication Type | Research Preprint |
+| Repository | [GitHub Repository](https://github.com/vatsalgupta799-pixel/Supermarket-Refrigeration-Cybersecurity-Research-paper) |
+| DOI | [10.5281/zenodo.24860106](https://doi.org/10.5281/zenodo.24860106) |
+
+**Citation:**
+
+Gupta, V. (2026). *An Explainable and Risk-Adaptive Cyber-Physical Security Framework for Internet-Connected Supermarket Refrigeration Systems.* Zenodo. https://doi.org/10.5281/zenodo.24860106
