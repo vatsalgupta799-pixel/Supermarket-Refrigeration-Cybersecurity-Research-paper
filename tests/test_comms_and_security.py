@@ -108,12 +108,25 @@ def test_docker_and_mosquitto_configs_present_and_consistent() -> None:
     # Hardening: mosquitto-secure must not expose host ports
     assert "ports" not in compose["services"]["mosquitto-secure"]
 
-    passwd_lines = Path("docker/mosquitto/passwd").read_text(encoding="utf-8").splitlines()
-    users_in_passwd = {line.split(":", 1)[0] for line in passwd_lines if line.strip()}
     expected_users = {ident.username for ident in DEFAULT_IDENTITIES.values()}
-    assert expected_users == users_in_passwd
-    assert all(":$7$" in line for line in passwd_lines if line.strip())
-
     acl_text = Path("docker/mosquitto/acl.conf").read_text(encoding="utf-8")
-    for user in expected_users:
-        assert f"user {user}" in acl_text
+    acl_users = {
+        line.split(maxsplit=1)[1]
+        for line in acl_text.splitlines()
+        if line.strip().startswith("user ")
+    }
+    assert expected_users == acl_users
+
+    # Password hashes are local-only and intentionally absent from Git.
+    # Validate their shape when a developer has generated the optional file.
+    passwd_path = Path("docker/mosquitto/passwd")
+    if passwd_path.exists():
+        passwd_lines = passwd_path.read_text(encoding="utf-8").splitlines()
+        users_in_passwd = {line.split(":", 1)[0] for line in passwd_lines if line.strip()}
+        assert expected_users == users_in_passwd
+        assert all(":$7$" in line for line in passwd_lines if line.strip())
+    else:
+        gitignore = Path(".gitignore").read_text(encoding="utf-8")
+        assert "docker/mosquitto/passwd" in gitignore
+        secure_conf = Path("docker/mosquitto/mosquitto_secure.conf").read_text(encoding="utf-8")
+        assert "password_file /mosquitto/config/passwd" in secure_conf

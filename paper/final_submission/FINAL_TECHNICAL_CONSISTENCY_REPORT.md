@@ -2,15 +2,18 @@
 
 | Correction Item | Evidence Source | Status |
 |---|---|---|
-| Completed Table I exact Operational Impact ($I$) formula and documented 6-step sequential calculation order of $L, I, E, C$ (including `attribution == "NONE"` early return) | `src/security/risk_engine.py` (lines 120–202) | **Verified** |
-| Clarified `A6` (`S5_gradual_drift`) containment at `tick=403` after attack window `[150, 400]` ends (`large_temp_error = 5.10–6.32 °C`, `risk_score = 0.8749–0.9200`, `persistence_k = 3` over `ticks 401–403`) | `configs/scenarios_v2.yaml`, `results/phase8_final/response_logs.csv`, `results/phase8_final/risk_decisions.csv` | **Verified** |
-| Reconciled `50` thermal attack outcomes (`10` thermal outcomes/seed × `5` seeds) + `5` flooding outcomes (`A5`) = `55` total evaluated attack outcomes | `configs/scenarios_v2.yaml`, `results/phase8_final/ground_truth.csv` | **Verified** |
-| Clarified event-level detection (`np.any` in `[start_tick, end_tick]` over `55` windows) vs. tick-level detection (over `45,000` ticks/config) and `C3` tick `F1 = 0.3310` vs. event `1.0000` | `src/experiments/evaluate_phase8.py`, `results/phase8_final/config_comparison_5seed.csv` | **Verified** |
-| Explained `0.9997` equipment availability across `25` non-attack scenario-seed combinations (`24/25` at `1.0000`; `1/25` `F3_abnormal_defrost` `seed=505` with `4` `containment_triggered` ticks = `0.9933`, `seed=505` mean `0.9987`, 5-seed mean `0.9997`) | `src/experiments/resilience.py`, `src/experiments/evaluate_phase8.py`, `results/phase8_final/resilience_by_scenario.csv`, `results/phase8_final/config_comparison_5seed.csv` | **Verified** |
-| Replaced `"zero-leakage"` with `"train/validation/held-out separation"` | `paper/final_submission/FINAL_IEEE_MANUSCRIPT.md` | **Verified** |
-| Updated Conclusion to state `"100% event detection across 55 evaluated attack outcomes"` | `paper/final_submission/FINAL_IEEE_MANUSCRIPT.md`, `results/phase8_final/config_comparison_5seed.csv` | **Verified** |
-| Verified Figures 1–3 and Tables I–V are all present, captioned, and cross-referenced consistently | `paper/final_submission/FINAL_IEEE_MANUSCRIPT.md`, `results/phase8_final/plots/c0_to_c3_resilience.png`, `results/phase8_final/plots/detector_benchmark.png`, `paper/figures/thermal_spoofing_example.png` | **Verified** |
-| Corrected ASR terminology, removed unsupported `0.0000` post-containment evasion claim (`C0`–**C2** lack containment: `N/A`), split `A1`/`A3` rows in Table II, and refined Discussion (`A1`–`A3`, `A2_HMI`) | `src/attacks/injector.py`, `src/experiments/evaluate_phase8.py`, `results/phase8_final/ground_truth.csv` | **Verified** |
-| Clarified XAI scope (`shap.TreeExplainer` in 5-seed study; `permutation_perturbation` unit-tested only) | `src/detection/xai.py`, `tests/test_phase8_framework.py` | **Verified** |
-| Expanded & verified 7 primary references (`[1]`–`[7]`, including `10.1016/j.dib.2021.107166`) | Publisher/DOI records | **Verified** |
-| PDF re-export after final manuscript corrections | Deferred per user instruction (not requested in this pass) | **Pending Re-Export** |
+| Completed Table I exact Operational Impact ($I$) formula and documented 6-step sequential calculation order of $L, I, E, C$ (including `attribution == "NONE"` early return) | `src/security/risk_engine.py` (lines 120–202) | **Verified in the prior technical audit** |
+| Clarified A6 safe-mode response at tick 403, after attack window [150, 400] ends | `configs/scenarios_v2.yaml`, `results/phase8_final/response_logs.csv`, `results/phase8_final/risk_decisions.csv` | **Verified in the prior technical audit** |
+| Reconciled 50 thermal attack outcomes + 5 flooding outcomes = 55 total evaluated attack outcomes | `configs/scenarios_v2.yaml`, `results/phase8_final/ground_truth.csv` | **Verified in the prior technical audit** |
+| Clarified event-level detection vs. tick-level detection and C3 tick F1 0.3310 vs. event detection 1.0000 | `src/experiments/evaluate_phase8.py`, `results/phase8_final/config_comparison_5seed.csv` | **Verified in the prior technical audit** |
+| Explained 0.9997 equipment availability across 25 non-attack scenario-seed combinations | `src/experiments/resilience.py`, `src/experiments/evaluate_phase8.py`, final CSV outputs | **Verified in the prior technical audit** |
+| Replaced "zero-leakage" with "train/validation/held-out separation" | `paper/final_submission/FINAL_IEEE_MANUSCRIPT.md` | **Verified in the prior technical audit** |
+| Updated conclusion's event-detection statement | `paper/final_submission/FINAL_IEEE_MANUSCRIPT.md`, final CSV outputs | **Verified in the prior technical audit** |
+| Verified Figures 1–3 and Tables I–V are present and cross-referenced | Manuscript source and figure assets | **Verified in the prior technical audit** |
+| Corrected ASR terminology; removed unsupported numeric post-containment evasion claim. The separate metric is not calculated by the evaluation code. | `src/attacks/injector.py`, `src/experiments/evaluate_phase8.py`, `results/phase8_final/ground_truth.csv` | **Corrected in this publication-preparation revision** |
+| Clarified XAI evaluation scope (SHAP TreeExplainer in five-seed study; permutation perturbation unit-tested only) | `src/detection/xai.py`, `tests/test_phase8_framework.py` | **Verified in the prior technical audit** |
+| Seven primary references and DOI identifiers documented | `paper/final_submission/FINAL_REFERENCE_LIST.md` | **Reference list link corrected in this publication-preparation revision** |
+| Current GitHub CI test status | `.github/workflows/ci.yml` | **Pending workflow run** |
+| PDF re-export and page-by-page visual inspection against current Markdown source | `paper/final_submission/FINAL_IEEE_MANUSCRIPT.md` | **Pending** |
+
+**Scope of this report:** The statuses marked "prior technical audit" summarize the earlier audit evidence. They do not claim that tests or the full experiment were rerun during this publication-preparation revision.
